@@ -25,6 +25,18 @@ label{display:block;font-size:14px;color:var(--mute)}.m{color:var(--mute);font-s
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <style>
+#ac{position:fixed;inset:-2px -14vw;z-index:50;overflow:hidden;background:linear-gradient(#4b1c5a,#d8442f 52%,#ffb13d 74%,#fff4ea 74% 75%,#d8431f 75%);animation:git .55s 1.5s cubic-bezier(.6,0,.9,.5) forwards}
+#ac::before{content:"";position:absolute;left:50%;top:26%;width:46vmin;height:46vmin;margin-left:-23vmin;border-radius:50%;background:#ffdc6b;animation:gun .7s cubic-bezier(.2,1.4,.5,1) both}
+@keyframes gun{from{transform:translateY(60vh)}}@keyframes git{to{transform:translateX(125%) skewX(-10deg);visibility:hidden}}
+#ac .num{position:absolute;inset:11% 0 auto;text-align:center;font-size:clamp(76px,25vw,150px);line-height:1;color:#fff4ea}
+#ac .a{animation:vur .3s .1s cubic-bezier(.2,1.5,.5,1) both,sil .12s .75s forwards}#ac .b{color:#ffd23f;animation:vur .3s .85s cubic-bezier(.2,1.5,.5,1) both}
+@keyframes vur{from{transform:scale(2.4) rotate(-8deg);opacity:0}}@keyframes sil{to{opacity:0}}
+#ac svg{position:absolute;left:0;right:0;margin:auto;bottom:13%;width:min(72vw,40vh);height:auto;overflow:visible;--sp:.46s;animation:gel .9s cubic-bezier(.2,.7,.3,1) both}@keyframes gel{from{transform:translateX(-110vw)}}
+#ac u{position:absolute;left:0;height:5px;width:34vw;border-radius:3px;background:#fff4ea;animation:yel .5s linear infinite}@keyframes yel{from{transform:translateX(130vw)}to{transform:translateX(-40vw)}}
+@media (prefers-reduced-motion:reduce){#ac{display:none}}
+</style>
+<div id="ac" aria-hidden="true"><u style="top:47%"></u><u style="top:58%;animation-delay:-.2s"></u><u style="top:69%;animation-delay:-.36s"></u><div class="num a">Hazır</div><div class="num b">Koş!</div><svg viewBox="110 105 180 210"></svg></div>
+<style>
 header{position:relative;background:#e8632f;overflow:hidden}
 #sc{display:block;width:100%;height:calc(clamp(300px,82vw,400px) + env(safe-area-inset-top,0px))}#kur{background:var(--ok);color:#241029;padding:14px 16px}#kur[hidden]{display:none}#kur ol{margin:6px 0;padding-left:22px}
 .top{position:absolute;inset:calc(12px + env(safe-area-inset-top,0px)) 0 auto;max-width:680px;margin:auto;padding:0 16px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
@@ -75,7 +87,7 @@ h1{font-size:34px;line-height:1;white-space:nowrap}#cnt{font-size:58px;line-heig
 <g transform="translate(212 168)"><g class="ar"><path d="M0 0V27" stroke="#c97a50" stroke-width="12"/><path d="M0 27L25 20" stroke="#c97a50" stroke-width="11"/></g></g>
 </g></g></svg>
 <div class="top"><h1>Günlük tablom</h1><div class="num" id="cnt" aria-label="Bugün tamamlanan"></div></div>
-<div id="kur" hidden><b>Önce telefonuna ekle, sonra işaretlemeye başla:</b><ol><li>Bu sayfayı Safari'de aç</li><li>Paylaş düğmesine dokun (kare içinde yukarı ok)</li><li>"Ana Ekrana Ekle"yi seç, sonra "Ekle"</li></ol>Safari'deki kayıtlar uygulamaya geçmez.</div><div class="hb"><div><div class="num" id="msg" role="status"></div><div id="hk"></div></div></div></header><div id="cf" aria-hidden="true"></div>
+<div id="kur" hidden><b>Önce telefonuna ekle, sonra işaretlemeye başla:</b><ol><li>Bu sayfayı Safari'de aç</li><li>Paylaş düğmesine dokun (kare içinde yukarı ok)</li><li>"Ana Ekrana Ekle"yi seç, sonra "Ekle"</li></ol>Safari'deki kayıtlar uygulamaya geçmez.</div><div class="hb"><div><div class="num" id="msg" role="status"></div><div id="hk"></div></div></div></header><script>{const a=document.getElementById('ac'),bit=()=>a.remove();a.querySelector('svg').innerHTML='<ellipse cx="196" cy="306" rx="50" ry="7" fill="#7d210c"/>'+document.querySelector('#sc .run').outerHTML;a.onclick=bit;a.addEventListener('animationend',e=>{if(e.target===a&&e.animationName==='git')bit()});setTimeout(bit,3000)}</script><div id="cf" aria-hidden="true"></div>
 <main>
 <style>
 .wk{display:flex;align-items:center;justify-content:space-between;margin:14px 0 6px}.wk b{font-size:18px}.wk button{width:48px;font-size:22px;padding:0}
